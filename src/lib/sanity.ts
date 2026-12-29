@@ -8,7 +8,8 @@ function buildClient(): SanityClient | null {
     console.warn('[sanity] PUBLIC_SANITY_PROJECT_ID is not set – Sanity queries will return empty data.')
     return null
   }
-  return createClient({ projectId, dataset, apiVersion: '2024-01-01', useCdn: import.meta.env.PROD })
+  // Publishing in Sanity triggers a build within seconds, before its CDN has refreshed.
+  return createClient({ projectId, dataset, apiVersion: '2024-01-01', useCdn: false })
 }
 
 export const sanityClient = buildClient()
