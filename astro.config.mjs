@@ -4,7 +4,8 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://psicologiasindistancia.com',
+  site: 'https://www.esteladegraciapsi.com',
+  trailingSlash: 'never',
   integrations: [react(), sitemap()],
   output: 'static',
   vite: {

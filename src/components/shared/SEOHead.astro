@@ -11,10 +11,13 @@ const metaDescription =
   description ??
   'Psicología online especializada en ansiedad. Terapia individual y grupal desde Madrid para todo el mundo.'
 const fullTitle = metaTitle.includes('Estela de Gracia') ? metaTitle : `${metaTitle} · Estela de Gracia`
+const canonicalPath = Astro.url.pathname.replace(/\/+$/, '') || '/'
+const canonicalUrl = new URL(canonicalPath, Astro.site).href
 ---
 
 <title>{fullTitle}</title>
 <meta name="description" content={metaDescription} />
+<link rel="canonical" href={canonicalUrl} />
 
 <!-- Open Graph -->
 <meta property="og:title" content={fullTitle} />

@@ -69,7 +69,7 @@ const cmsFaviconUrl = settings?.favicon ? urlFor(settings.favicon).width(64).hei
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": settings?.brandName ?? "Estela de Gracia",
-      "url": Astro.site?.toString() ?? "https://psicologiasindistancia.com",
+      "url": Astro.site?.toString() ?? "https://www.esteladegraciapsi.com",
       "description": settings?.tagline ?? "Psicología sin distancia",
     })} />
 
@@ -79,7 +79,7 @@ const cmsFaviconUrl = settings?.favicon ? urlFor(settings.favicon).width(64).hei
       "@type": "Person",
       "name": settings?.brandName ?? "Estela de Gracia",
       "jobTitle": "Psicóloga",
-      "url": Astro.site?.toString() ?? "https://psicologiasindistancia.com",
+      "url": Astro.site?.toString() ?? "https://www.esteladegraciapsi.com",
       ...(personImageUrl ? { "image": personImageUrl } : {}),
       ...(settings?.contactInfo?.email ? { "email": settings.contactInfo.email } : {}),
     })} />
