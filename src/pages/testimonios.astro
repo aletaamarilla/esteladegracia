@@ -4,19 +4,14 @@ import PageHero from '@/sections/PageHero.astro'
 import CTABanner from '@/sections/CTABanner.astro'
 import TestimonialsLanding from '@/components/islands/TestimonialsLanding'
 import { sanityFetch } from '@/lib/sanity'
-import { testimonialsPageQuery, allTestimonialsQuery, siteSettingsQuery } from '@/lib/queries'
-import type { TestimonialsPage, Testimonial, SiteSettings } from '@/lib/sanityTypes'
+import { testimonialsPageQuery, allTestimonialsQuery } from '@/lib/queries'
+import type { TestimonialsPage, Testimonial } from '@/lib/sanityTypes'
 import { fullBleedHero, hotspotToObjectPosition, optimizeTestimonialPosters, portraitImage, portraitSrcSet, srcSet } from '@/lib/sanityImage'
 
-const [page, allTestimonials, settings] = await Promise.all([
+const [page, allTestimonials] = await Promise.all([
   sanityFetch<TestimonialsPage>(testimonialsPageQuery),
   sanityFetch<Testimonial[]>(allTestimonialsQuery),
-  sanityFetch<SiteSettings>(siteSettingsQuery),
 ])
-
-const whatsappUrl = settings?.contactInfo?.whatsappNumber
-  ? `https://wa.me/${settings.contactInfo.whatsappNumber}?text=${encodeURIComponent(settings.contactInfo.whatsappDefaultMessage ?? 'Hola! Me gustaria agendar una cita.')}`
-  : 'https://wa.me/34600000000'
 
 const optimizedTestimonials = optimizeTestimonialPosters(allTestimonials)
 

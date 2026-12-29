@@ -2,7 +2,8 @@
 import PageLayout from '@/layouts/PageLayout.astro'
 import PageHero from '@/sections/PageHero.astro'
 import CTABanner from '@/sections/CTABanner.astro'
-import EmailGate from '@/components/islands/EmailGate'
+import WhatsappButton from '@/components/shared/WhatsappButton.astro'
+import { getWhatsappUrl } from '@/lib/whatsapp'
 import { sanityFetch } from '@/lib/sanity'
 import { resourcesPageQuery, allResourcesQuery, siteSettingsQuery } from '@/lib/queries'
 import type { ResourcesPage, Resource, SiteSettings } from '@/lib/sanityTypes'
@@ -13,10 +14,6 @@ const [page, resources, settings] = await Promise.all([
   sanityFetch<Resource[]>(allResourcesQuery),
   sanityFetch<SiteSettings>(siteSettingsQuery),
 ])
-
-const whatsappUrl = settings?.contactInfo?.whatsappNumber
-  ? `https://wa.me/${settings.contactInfo.whatsappNumber}?text=${encodeURIComponent(settings.contactInfo.whatsappDefaultMessage ?? 'Hola! Me gustaria agendar una cita.')}`
-  : 'https://wa.me/34600000000'
 
 const ctaRaw = page?.ctaBanner ?? {}
 const cta = {
@@ -29,13 +26,6 @@ const cta = {
 }
 
 const allResources = resources ?? []
-const resourceData = allResources.map((r) => ({
-  title: r.title,
-  description: r.description ?? '',
-  type: r.type,
-  slug: r.slug.current,
-  fileUrl: r.fileUrl,
-}))
 
 const typeIcons: Record<string, { emoji: string; color: string }> = {
   pdf: { emoji: '📄', color: 'from-[#98465d]/10 to-[#98465d]/5' },
@@ -117,7 +107,7 @@ const blogCross = page?.blogCrossLink ?? {}
                   )}
                   <div class="flex items-center gap-2 text-xs text-[#98465d] font-medium">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    Acceso inmediato al desbloquear
+                    Te lo envío por WhatsApp
                   </div>
                 </div>
               </div>
@@ -140,12 +130,15 @@ const blogCross = page?.blogCrossLink ?? {}
             <span class="text-[#9591eb]">{emailGate.titleHighlight}</span>
           </h2>
           <p class="text-[#5d5a5a]/70 mt-4 max-w-lg mx-auto">
-            {emailGate.description}
+            Escríbeme por WhatsApp y te los envío. Sin spam, solo contenido de valor.
           </p>
         </div>
 
-        <div class="max-w-4xl mx-auto">
-          <EmailGate client:load resources={resourceData} />
+        <div class="text-center">
+          <WhatsappButton
+            href={getWhatsappUrl(settings, 'Hola! Me gustaría recibir los recursos gratuitos.')}
+            label="Quiero mis recursos"
+          />
         </div>
       </div>
     </section>

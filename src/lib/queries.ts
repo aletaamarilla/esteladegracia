@@ -78,8 +78,6 @@ export const contactPageQuery = `*[_type == "contactPage"][0]{
   titleHighlight,
   subtitle,
   sideImage { asset->, hotspot, crop },
-  formLabels,
-  successState,
   whatsappSection,
   infoCards
 }`

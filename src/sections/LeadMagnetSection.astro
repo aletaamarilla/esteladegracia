@@ -1,0 +1,58 @@
+---
+import WhatsappButton from '@/components/shared/WhatsappButton.astro'
+import { iconSvgMap } from '@/lib/icons'
+
+interface Props {
+  badge?: string
+  title?: string
+  titleHighlight?: string
+  description?: string
+  features?: string[]
+  buttonText?: string
+  whatsappUrl: string
+}
+
+const { badge, title, titleHighlight, description, features = [], buttonText, whatsappUrl } = Astro.props
+---
+
+<section class="py-14 md:py-20 lg:py-32 relative">
+  <div class="absolute top-1/3 -left-10 w-40 h-40 bg-[#cfcdff]/30 rounded-full blur-2xl pointer-events-none"></div>
+  <div class="absolute bottom-1/3 -right-10 w-60 h-60 bg-[#98465d]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+  <div class="container mx-auto px-5 relative">
+    <div class="max-w-4xl mx-auto bg-gradient-to-br from-[#f6f3f5] to-white rounded-3xl p-5 md:p-12 lg:p-16 shadow-lg relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-32 h-32 bg-[#cfcdff]/30 rounded-bl-full"></div>
+      <div class="absolute bottom-0 left-0 w-24 h-24 bg-[#98465d]/10 rounded-tr-full"></div>
+
+      <div class="relative grid md:grid-cols-2 gap-8 items-center">
+        <div class="space-y-6">
+          <div class="inline-flex items-center gap-2 bg-[#9591eb]/20 px-4 py-2 rounded-full">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9591eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={iconSvgMap.Download} />
+            <span class="text-sm font-medium text-[#5d5a5a]">{badge}</span>
+          </div>
+
+          <h2 class="font-display text-3xl md:text-4xl text-[#5d5a5a] text-balance">
+            {title}{' '}
+            <span class="text-[#98465d]">{titleHighlight}</span>
+          </h2>
+
+          <p class="text-[#5d5a5a]/70 leading-relaxed">{description}</p>
+
+          <ul class="space-y-3">
+            {features.map((item) => (
+              <li class="flex items-center gap-3 text-[#5d5a5a]">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9591eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true" set:html={iconSvgMap.Sparkles} />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 md:p-8 shadow-lg text-center space-y-6">
+          <p class="text-lg text-[#5d5a5a]">Pídemelo por WhatsApp y te lo envío.</p>
+          <WhatsappButton href={whatsappUrl} label={buttonText ?? 'Quiero mi kit gratis'} />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

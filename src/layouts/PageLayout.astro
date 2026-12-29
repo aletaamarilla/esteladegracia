@@ -8,6 +8,7 @@ import { siteSettingsQuery } from '@/lib/queries'
 import type { SiteSettings } from '@/lib/sanityTypes'
 import { normalizeGroupProgramNavLinks } from '@/lib/groupProgram'
 import { urlFor } from '@/lib/sanityImage'
+import { getWhatsappUrl } from '@/lib/whatsapp'
 
 interface Props {
   title: string
@@ -25,9 +26,7 @@ const {
 
 const navLinks = normalizeGroupProgramNavLinks(settings?.navigation?.mainLinks ?? [])
 const ctaButton = settings?.navigation?.ctaButton ?? { label: 'Reservar', href: '/contacto' }
-const whatsappUrl = settings?.contactInfo?.whatsappNumber
-  ? `https://wa.me/${settings.contactInfo.whatsappNumber}?text=${encodeURIComponent(settings.contactInfo.whatsappDefaultMessage ?? 'Hola! Me gustaria agendar una cita.')}`
-  : 'https://wa.me/34600000000'
+const whatsappUrl = getWhatsappUrl(settings)
 const brandLogoSrc = settings?.logo ? urlFor(settings.logo).width(733).quality(95).url() : '/logo-estela-de-gracia.png'
 ---
 

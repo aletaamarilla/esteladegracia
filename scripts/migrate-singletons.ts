@@ -52,7 +52,7 @@ async function migrateSiteSettings() {
     contactInfo: {
       email: 'hello@psychologist.com',
       phone: '+34 600 000 000',
-      whatsappNumber: '34600000000',
+      whatsappNumber: '34681915123',
       whatsappDefaultMessage: 'Hola! Me gustaria agendar una cita.',
       responseTime: 'Menos de 24 horas',
       schedule: 'Lunes a Viernes, 9:00 - 20:00',
@@ -192,7 +192,7 @@ async function migrateHomePage() {
       highlight: 'No tienes que hacerlo sola.',
       description: 'Reserva tu sesion de valoracion y empecemos juntas. Sin compromiso.',
       primaryCta: { label: 'Reservar mi primera sesion', href: '/contacto' },
-      secondaryCta: { label: 'Escribeme por WhatsApp', href: 'https://wa.me/34600000000' },
+      secondaryCta: { label: 'Escribeme por WhatsApp', href: 'https://wa.me/34681915123' },
     },
   })
   console.log('  ✅ homePage migrated')
@@ -277,7 +277,7 @@ async function migrateAboutPage() {
       highlight: 'Solo tiene que ser tuyo.',
       description: 'La sesion de valoracion es una conversacion abierta para conocernos. Sin compromiso, sin presion.',
       primaryCta: { label: 'Reservar mi primera sesion', href: '/contacto' },
-      secondaryCta: { label: 'Escribeme por WhatsApp', href: 'https://wa.me/34600000000' },
+      secondaryCta: { label: 'Escribeme por WhatsApp', href: 'https://wa.me/34681915123' },
     },
   })
   console.log('  ✅ aboutPage migrated')
@@ -475,7 +475,7 @@ async function migrateServicesIndexPage() {
       highlight: 'Dalo hoy.',
       description: 'Contactame sin compromiso y te ayudo a encontrar la opcion que mejor se adapte a ti.',
       primaryCta: { label: 'Reservar sesion', href: '/contacto' },
-      secondaryCta: { label: 'Escribeme por WhatsApp', href: 'https://wa.me/34600000000' },
+      secondaryCta: { label: 'Escribeme por WhatsApp', href: 'https://wa.me/34681915123' },
     },
   })
   console.log('  ✅ servicesIndexPage migrated')

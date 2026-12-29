@@ -1,0 +1,97 @@
+---
+import WhatsappButton from '@/components/shared/WhatsappButton.astro'
+import { iconSvgMap } from '@/lib/icons'
+
+interface Props {
+  sectionLabel?: string
+  title?: string
+  titleHighlight?: string
+  subtitle?: string
+  whatsappSection?: {
+    title?: string
+    description?: string
+    buttonText?: string
+  }
+  whatsappUrl: string
+  whatsappPhone?: string
+  schedule?: string
+  sideImageUrl?: string
+  sideImageSrcSet?: string
+  sideImagePosition?: string
+}
+
+const {
+  sectionLabel,
+  title,
+  titleHighlight,
+  subtitle,
+  whatsappSection,
+  whatsappUrl,
+  whatsappPhone,
+  schedule = 'Lunes a Viernes, 9:00 - 20:00',
+  sideImageUrl,
+  sideImageSrcSet,
+  sideImagePosition = 'center',
+} = Astro.props
+
+const layoutClass = sideImageUrl
+  ? 'max-w-4xl grid md:grid-cols-[minmax(0,520px)_minmax(240px,320px)] gap-6 lg:gap-8 items-stretch justify-center'
+  : 'max-w-2xl'
+---
+
+<section id="contact" class="py-14 md:py-20 lg:py-32 relative overflow-hidden">
+  <div class="absolute top-20 right-10 w-40 h-40 bg-[#98465d]/5 rounded-full blur-3xl"></div>
+  <div class="absolute bottom-20 left-10 w-32 h-32 bg-[#9591eb]/10 rounded-full blur-3xl"></div>
+
+  <div class="container mx-auto px-5 relative z-10">
+    <div class="text-center mb-12">
+      <span class="inline-block text-[#98465d] font-medium mb-4 tracking-wide uppercase text-sm">{sectionLabel}</span>
+      <h2 class="font-display text-3xl md:text-4xl lg:text-5xl text-[#5d5a5a] mb-6 text-balance">
+        {title}{' '}
+        <span class="text-[#9591eb]">{titleHighlight}</span>
+      </h2>
+      <p class="text-lg text-[#5d5a5a]/70 max-w-xl mx-auto">{subtitle}</p>
+    </div>
+
+    <div class={`mx-auto ${layoutClass}`}>
+      {sideImageUrl && (
+        <img
+          src={sideImageUrl}
+          srcset={sideImageSrcSet}
+          sizes="(min-width: 768px) 320px, 100vw"
+          alt=""
+          class="w-full h-48 md:h-full md:min-h-[360px] md:order-last object-cover rounded-3xl shadow-lg md:shadow-xl"
+          style={{ objectPosition: sideImagePosition }}
+          loading="lazy"
+          decoding="async"
+        />
+      )}
+
+      <div class="bg-white shadow-xl rounded-3xl p-6 md:p-8 lg:p-10 text-center min-h-[360px] flex flex-col justify-center gap-5">
+        <div class="w-20 h-20 bg-[#25D366]/10 rounded-full flex items-center justify-center mx-auto">
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true" set:html={iconSvgMap.WhatsApp} />
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-2xl font-display text-[#5d5a5a]">{whatsappSection?.title}</h3>
+          <p class="text-[#5d5a5a]/70 max-w-md mx-auto">{whatsappSection?.description}</p>
+        </div>
+
+        <div>
+          <WhatsappButton href={whatsappUrl} label={whatsappSection?.buttonText ?? 'Abrir WhatsApp'} />
+        </div>
+
+        {whatsappPhone && (
+          <p class="flex items-center justify-center gap-2 text-sm text-[#5d5a5a]/60">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={iconSvgMap.Phone} />
+            {whatsappPhone}
+          </p>
+        )}
+
+        <p class="rounded-2xl border border-[#cfcdff]/40 bg-[#f6f3f5]/70 px-5 py-4 text-xs leading-relaxed text-[#5d5a5a]/55">
+          Horario de respuesta: {schedule}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

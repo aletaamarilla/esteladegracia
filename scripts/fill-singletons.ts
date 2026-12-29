@@ -61,7 +61,7 @@ async function fillSiteSettings() {
     contactInfo: {
       email: 'esteladgracia@gmail.com',
       phone: '+34 600 000 000',
-      whatsappNumber: '34600000000',
+      whatsappNumber: '34681915123',
       whatsappDefaultMessage: 'Hola! Me gustaría agendar una cita.',
       responseTime: 'Menos de 24 horas',
       schedule: 'Lunes a Viernes, 9:00 - 20:00',
@@ -104,7 +104,7 @@ async function fillHomePage() {
       headlineHighlight: '',
       subtitle: 'Con humanidad, cercanía y honestidad. Aquí no vienes a fingir que estás bien ni a buscar respuestas perfectas. Vienes a ser tú, con todo lo que eso implica. Y yo estoy aquí para acompañarte.',
       primaryCta: { label: '¡Quiero empezar ya!', href: '/contacto' },
-      secondaryCta: { label: 'Te escribo por WhatsApp', href: 'https://wa.me/34600000000' },
+      secondaryCta: { label: 'Te escribo por WhatsApp', href: 'https://wa.me/34681915123' },
       videoPlaceholderText: 'Bienvenidx a este espacio',
       trustBadge: '500 vidas transformadas',
       rotatingPhrases: [
@@ -203,7 +203,7 @@ async function fillHomePage() {
       highlight: 'No tienes que hacerlo solx.',
       description: 'Reserva tu primera sesión o escríbeme para que hablemos. Sin compromiso, solo una conversación para conocernos ♡',
       primaryCta: { label: '¡Quiero empezar ya!', href: '/contacto' },
-      secondaryCta: { label: 'Te escribo por WhatsApp', href: 'https://wa.me/34600000000' },
+      secondaryCta: { label: 'Te escribo por WhatsApp', href: 'https://wa.me/34681915123' },
     },
   })
   console.log('  ✅ homePage')
@@ -277,7 +277,7 @@ async function fillAboutPage() {
       highlight: '',
       description: 'La primera sesión es un espacio para conocernos, entender qué te está pasando y ver cómo puedo acompañarte. Sin presión y sin tener que tenerlo todo claro.',
       primaryCta: { label: 'Quiero empezar', href: '/contacto' },
-      secondaryCta: { label: 'Quiero escribirte por WhatsApp', href: 'https://wa.me/34600000000' },
+      secondaryCta: { label: 'Quiero escribirte por WhatsApp', href: 'https://wa.me/34681915123' },
     },
   })
   console.log('  ✅ aboutPage')
@@ -403,7 +403,7 @@ async function fillServicesIndexPage() {
       highlight: 'Empieza hoy ♡',
       description: 'Contáctame sin compromiso y te ayudo a encontrar la opción que mejor se adapte a ti.',
       primaryCta: { label: 'Reservar sesión', href: '/contacto' },
-      secondaryCta: { label: 'Escríbeme por WhatsApp', href: 'https://wa.me/34600000000' },
+      secondaryCta: { label: 'Escríbeme por WhatsApp', href: 'https://wa.me/34681915123' },
     },
   })
   console.log('  ✅ servicesIndexPage')

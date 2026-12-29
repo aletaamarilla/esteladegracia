@@ -72,13 +72,12 @@ export const resourcesPage = defineType({
     },
     {
       name: 'emailGate',
-      title: 'Email gate',
+      title: 'Petición por WhatsApp',
       type: 'object',
-      description: 'Formulario para captar emails antes de dar acceso a los recursos completos.',
+      description: 'Bloque con el botón de WhatsApp para pedir los recursos.',
       fields: [
-        { name: 'title', title: 'Título', type: 'string', description: 'Título del bloque de captación de email.' },
+        { name: 'title', title: 'Título', type: 'string', description: 'Título del bloque.' },
         { name: 'titleHighlight', title: 'Texto resaltado', type: 'string', description: 'Parte del título en color destacado.' },
-        { name: 'description', title: 'Descripción', type: 'string', description: 'Texto que explica por qué pides el email y qué recibirán.' },
       ],
     },
     {

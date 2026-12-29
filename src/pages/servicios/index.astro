@@ -5,22 +5,17 @@ import CTABanner from '@/sections/CTABanner.astro'
 import TrustBar from '@/sections/TrustBar.astro'
 import ServiceIcon from '@/components/shared/ServiceIcon.astro'
 import { sanityFetch } from '@/lib/sanity'
-import { servicesIndexPageQuery, allServicesQuery, siteSettingsQuery, aboutPageQuery } from '@/lib/queries'
-import type { ServicesIndexPage, ServicePreview, SiteSettings, AboutPage } from '@/lib/sanityTypes'
+import { servicesIndexPageQuery, allServicesQuery, aboutPageQuery } from '@/lib/queries'
+import type { ServicesIndexPage, ServicePreview, AboutPage } from '@/lib/sanityTypes'
 import { fullBleedHero, hotspotToObjectPosition, portraitImage, portraitSrcSet, srcSet } from '@/lib/sanityImage'
 import { resolveIconSvg } from '@/lib/icons'
 import { GROUP_PROGRAM, normalizeGroupProgramText } from '@/lib/groupProgram'
 
-const [page, services, settings, aboutPage] = await Promise.all([
+const [page, services, aboutPage] = await Promise.all([
   sanityFetch<ServicesIndexPage>(servicesIndexPageQuery),
   sanityFetch<ServicePreview[]>(allServicesQuery),
-  sanityFetch<SiteSettings>(siteSettingsQuery),
   sanityFetch<AboutPage>(aboutPageQuery),
 ])
-
-const whatsappUrl = settings?.contactInfo?.whatsappNumber
-  ? `https://wa.me/${settings.contactInfo.whatsappNumber}?text=${encodeURIComponent(settings.contactInfo.whatsappDefaultMessage ?? 'Hola! Me gustaria agendar una cita.')}`
-  : 'https://wa.me/34600000000'
 
 const ctaRaw = page?.ctaBanner ?? {}
 const cta = {

@@ -125,7 +125,7 @@ async function fillTerapiaIndividual() {
       highlight: 'Quiero empezar ya ♡',
       description: 'Reserva tu sesión de valoración y empecemos juntxs. Sin compromiso.',
       primaryCta: { label: '¡Quiero empezar ya!', href: '/contacto' },
-      secondaryCta: { label: 'Escríbeme por WhatsApp', href: 'https://wa.me/34600000000' },
+      secondaryCta: { label: 'Escríbeme por WhatsApp', href: 'https://wa.me/34681915123' },
     },
   })
   console.log('  ✅ Terapia Individual')
@@ -225,7 +225,7 @@ async function fillTerapiaGrupal() {
       highlight: 'Reserva la tuya ♡',
       description: 'Si sientes que el grupo puede ser tu espacio, no lo dejes para después. Contáctame y te cuento todo.',
       primaryCta: { label: 'Quiero formar parte', href: '/contacto' },
-      secondaryCta: { label: 'Escríbeme por WhatsApp', href: 'https://wa.me/34600000000' },
+      secondaryCta: { label: 'Escríbeme por WhatsApp', href: 'https://wa.me/34681915123' },
     },
   })
   await client.patch('service-terapia-grupal').unset(['friendDiscount', 'previewCard.friendBadge']).commit()

@@ -121,7 +121,7 @@ const body = [
   boldBulletItem([{ text: 'Ejecución de un contrato: ', bold: true }, { text: 'el tratamiento es necesario para la prestación del servicio de psicología que usted ha solicitado (art. 6.1.b RGPD).' }]),
   boldBulletItem([{ text: 'Consentimiento del interesado: ', bold: true }, { text: 'para el envío de comunicaciones comerciales y/o newsletters (art. 6.1.a RGPD). Este consentimiento puede ser revocado en cualquier momento.' }]),
   boldBulletItem([{ text: 'Obligación legal: ', bold: true }, { text: 'para el cumplimiento de obligaciones fiscales, contables y de conservación de la historia clínica (art. 6.1.c RGPD).' }]),
-  boldBulletItem([{ text: 'Interés legítimo: ', bold: true }, { text: 'para la gestión de consultas realizadas a través del formulario de contacto o WhatsApp (art. 6.1.f RGPD).' }]),
+  boldBulletItem([{ text: 'Interés legítimo: ', bold: true }, { text: 'para la gestión de consultas realizadas a través de WhatsApp (art. 6.1.f RGPD).' }]),
 
   // --- 4. Datos recabados ---
   textBlock('4. Datos recabados', 'h2'),
@@ -134,23 +134,16 @@ const body = [
   // --- 5. Formas de recogida de datos ---
   textBlock('5. Formas de recogida de datos', 'h2'),
 
-  textBlock('5.1 Formulario de contacto', 'h3'),
-  textBlock('A través del formulario disponible en la página de contacto, se recogen: nombre, correo electrónico, teléfono (opcional) y el mensaje que usted desee enviar. La finalidad es atender su consulta y, en su caso, iniciar el proceso de reserva de cita.'),
-
-  textBlock('5.2 WhatsApp', 'h3'),
+  textBlock('5.1 WhatsApp', 'h3'),
   textBlock('Si nos contacta por WhatsApp, trataremos el número de teléfono y la información que usted comparta voluntariamente en la conversación. WhatsApp LLC es un tercero responsable de su propio tratamiento de datos. Le recomendamos consultar su política de privacidad.'),
 
-  textBlock('5.3 Suscripción a recursos gratuitos / newsletter', 'h3'),
-  textBlock('Si se suscribe para recibir recursos gratuitos (como el Kit de Herramientas para la Ansiedad) o la newsletter, se recogerá su dirección de correo electrónico. La base legal es su consentimiento expreso, que puede revocar en cualquier momento mediante el enlace de baja incluido en cada comunicación.'),
-
-  textBlock('5.4 Sesiones de terapia', 'h3'),
+  textBlock('5.2 Sesiones de terapia', 'h3'),
   textBlock('Durante las sesiones se podrán tratar datos de salud de categoría especial. Estos datos son estrictamente confidenciales, están protegidos por el secreto profesional y se tratan exclusivamente para la prestación del servicio de psicología.'),
 
   // --- 6. Destinatarios ---
   textBlock('6. Destinatarios', 'h2'),
   textBlock('Sus datos personales no serán cedidos a terceros salvo obligación legal. No obstante, para la prestación del servicio utilizamos las siguientes herramientas:'),
   boldBulletItem([{ text: 'Sanity.io: ', bold: true }, { text: 'gestor de contenidos (CMS) para la administración del sitio web.' }]),
-  boldBulletItem([{ text: 'HubSpot: ', bold: true }, { text: 'gestión de formularios de contacto y comunicaciones por correo electrónico.' }]),
   boldBulletItem([{ text: 'Plataforma de videollamada: ', bold: true }, { text: 'para la realización de sesiones online (Google Meet, Zoom u otra que se indique).' }]),
   boldBulletItem([{ text: 'Proveedor de hosting: ', bold: true }, { text: 'para el alojamiento del sitio web.' }]),
   textBlock('Estos proveedores actúan como encargados del tratamiento y cuentan con las garantías adecuadas de protección de datos, incluyendo, en su caso, Cláusulas Contractuales Tipo de la Comisión Europea para transferencias internacionales.'),
@@ -221,7 +214,7 @@ const body = [
 
   // --- 15. Transferencias internacionales ---
   textBlock('15. Transferencias internacionales de datos', 'h2'),
-  textBlock('Algunas de las herramientas utilizadas (como HubSpot o la plataforma de videollamada) pueden implicar transferencias internacionales de datos a países fuera del Espacio Económico Europeo. En estos casos, se garantiza que existen las salvaguardas adecuadas, como la adhesión del proveedor al Marco de Privacidad de Datos UE-EE.UU. o la firma de Cláusulas Contractuales Tipo aprobadas por la Comisión Europea.'),
+  textBlock('Algunas de las herramientas utilizadas (como la plataforma de videollamada) pueden implicar transferencias internacionales de datos a países fuera del Espacio Económico Europeo. En estos casos, se garantiza que existen las salvaguardas adecuadas, como la adhesión del proveedor al Marco de Privacidad de Datos UE-EE.UU. o la firma de Cláusulas Contractuales Tipo aprobadas por la Comisión Europea.'),
 
   // --- 16. Modificaciones ---
   textBlock('16. Modificaciones de la política de privacidad', 'h2'),

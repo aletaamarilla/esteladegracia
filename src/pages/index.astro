@@ -11,7 +11,8 @@ import FooterSection from '@/sections/FooterSection.astro'
 import AboutAnimated from '@/components/islands/AboutAnimated'
 import ProblemsAnimated from '@/components/islands/ProblemsAnimated'
 import TestimonialsSection from '@/components/islands/TestimonialsSection'
-import LeadMagnetSection from '@/components/islands/LeadMagnetSection'
+import LeadMagnetSection from '@/sections/LeadMagnetSection.astro'
+import { getWhatsappUrl } from '@/lib/whatsapp'
 import FAQSection from '@/components/islands/FAQSection'
 import StickyMobileCTA from '@/components/islands/StickyMobileCTA'
 import GroupLaunchBanner from '@/components/islands/GroupLaunchBanner'
@@ -64,9 +65,7 @@ const resolvedNavCtaButton =
       }
     : ctaButton
 
-const whatsappUrl = settings?.contactInfo?.whatsappNumber
-  ? `https://wa.me/${settings.contactInfo.whatsappNumber}?text=${encodeURIComponent(settings.contactInfo.whatsappDefaultMessage ?? 'Hola, me gustaría agendar una cita.')}`
-  : 'https://wa.me/34600000000'
+const whatsappUrl = getWhatsappUrl(settings)
 const brandLogoSrc = settings?.logo ? urlFor(settings.logo).width(733).quality(95).url() : '/logo-estela-de-gracia.png'
 
 const humanImage = page?.aboutPreview?.humanImage
@@ -242,17 +241,13 @@ const optimizedTestimonials = optimizeTestimonialPosters(page?.testimonials)
 
     <div class="section-flow" style="--section-bg: #efedf6; --next-bg: #f5eff1">
       <LeadMagnetSection
-        client:visible
         badge={page?.leadMagnet?.badge}
         title={page?.leadMagnet?.title}
         titleHighlight={page?.leadMagnet?.titleHighlight}
         description={page?.leadMagnet?.description}
         features={page?.leadMagnet?.features}
-        formLabel={page?.leadMagnet?.formLabel}
         buttonText={page?.leadMagnet?.buttonText}
-        successTitle={page?.leadMagnet?.successTitle}
-        successMessage={page?.leadMagnet?.successMessage}
-        privacyNote={page?.leadMagnet?.privacyNote}
+        whatsappUrl={getWhatsappUrl(settings, 'Hola! Me gustaría recibir el Kit de Herramientas para la Ansiedad.')}
       />
     </div>
 

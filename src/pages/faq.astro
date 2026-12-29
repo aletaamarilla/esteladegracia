@@ -4,19 +4,14 @@ import PageHero from '@/sections/PageHero.astro'
 import CTABanner from '@/sections/CTABanner.astro'
 import FAQSection from '@/components/islands/FAQSection'
 import { sanityFetch } from '@/lib/sanity'
-import { faqPageQuery, allFaqItemsQuery, siteSettingsQuery } from '@/lib/queries'
-import type { FaqPage, FaqItem, SiteSettings } from '@/lib/sanityTypes'
+import { faqPageQuery, allFaqItemsQuery } from '@/lib/queries'
+import type { FaqPage, FaqItem } from '@/lib/sanityTypes'
 import { hotspotToObjectPosition, portraitImage, portraitSrcSet } from '@/lib/sanityImage'
 
-const [page, faqItems, settings] = await Promise.all([
+const [page, faqItems] = await Promise.all([
   sanityFetch<FaqPage>(faqPageQuery),
   sanityFetch<FaqItem[]>(allFaqItemsQuery),
-  sanityFetch<SiteSettings>(siteSettingsQuery),
 ])
-
-const whatsappUrl = settings?.contactInfo?.whatsappNumber
-  ? `https://wa.me/${settings.contactInfo.whatsappNumber}?text=${encodeURIComponent(settings.contactInfo.whatsappDefaultMessage ?? 'Hola! Me gustaria agendar una cita.')}`
-  : 'https://wa.me/34600000000'
 
 const ctaRaw = page?.ctaBanner ?? {}
 const cta = {

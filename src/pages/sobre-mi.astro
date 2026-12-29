@@ -7,20 +7,13 @@ import TestimonialHighlight from '@/sections/TestimonialHighlight.astro'
 import AboutHero from '@/components/islands/AboutHero'
 import TimelineAnimated from '@/components/islands/TimelineAnimated'
 import { sanityFetch } from '@/lib/sanity'
-import { aboutPageQuery, siteSettingsQuery } from '@/lib/queries'
-import type { AboutPage, SiteSettings } from '@/lib/sanityTypes'
+import { aboutPageQuery } from '@/lib/queries'
+import type { AboutPage } from '@/lib/sanityTypes'
 import { portableTextToHtml } from '@/lib/portableText'
 import { resolveIconSvg } from '@/lib/icons'
 import { croppedImage, croppedSrcSet, fullBleedHero, hotspotToObjectPosition, portraitImage, portraitSrcSet, srcSet, videoPosterImage } from '@/lib/sanityImage'
 
-const [page, settings] = await Promise.all([
-  sanityFetch<AboutPage>(aboutPageQuery),
-  sanityFetch<SiteSettings>(siteSettingsQuery),
-])
-
-const whatsappUrl = settings?.contactInfo?.whatsappNumber
-  ? `https://wa.me/${settings.contactInfo.whatsappNumber}?text=${encodeURIComponent(settings.contactInfo.whatsappDefaultMessage ?? 'Hola! Me gustaria agendar una cita.')}`
-  : 'https://wa.me/34600000000'
+const page = await sanityFetch<AboutPage>(aboutPageQuery)
 
 const story = page?.personalStory
 const approach = page?.approach

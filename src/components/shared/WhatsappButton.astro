@@ -1,0 +1,20 @@
+---
+import { iconSvgMap } from '@/lib/icons'
+
+interface Props {
+  href: string
+  label: string
+}
+
+const { href, label } = Astro.props
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="inline-flex items-center justify-center gap-3 rounded-xl bg-[#25D366] px-8 py-3.5 text-lg font-medium text-white transition-all hover:scale-[1.02] hover:bg-[#25D366]/90"
+>
+  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" class="shrink-0" aria-hidden="true" set:html={iconSvgMap.WhatsApp} />
+  {label}
+</a>

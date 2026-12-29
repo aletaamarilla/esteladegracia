@@ -4,12 +4,10 @@ import { X, Mail, MessageCircle } from "lucide-react"
 const DISMISSED_KEY = "stickyMobileCTA_dismissed"
 
 interface StickyMobileCTAProps {
-  whatsappUrl?: string
+  whatsappUrl: string
 }
 
-export default function StickyMobileCTA({
-  whatsappUrl = "https://wa.me/34600000000?text=Hola!%20Me%20gustaria%20agendar%20una%20cita.",
-}: StickyMobileCTAProps) {
+export default function StickyMobileCTA({ whatsappUrl }: StickyMobileCTAProps) {
   const [visible, setVisible] = useState(false)
   const [dismissed, setDismissed] = useState(false)
 
@@ -42,7 +40,7 @@ export default function StickyMobileCTA({
       }`}
     >
       <div className="flex items-center gap-2">
-        <a href="/contacto?method=form" className="flex-1">
+        <a href="/contacto" className="flex-1">
           <button className="hover-shimmer w-full flex items-center justify-center gap-2 bg-[#98465d] hover:bg-[#98465d]/90 text-white rounded-full py-3 text-sm font-medium">
             <Mail className="w-4 h-4" />
             Reservar cita

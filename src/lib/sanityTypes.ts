@@ -122,7 +122,6 @@ export interface ServiceDetail extends ServicePreview {
     titleHighlight: string
     description: string
     buttonText: string
-    successMessage: string
   }
 }
 
@@ -252,11 +251,7 @@ export interface HomePage {
     titleHighlight?: string
     description?: string
     features?: string[]
-    formLabel?: string
     buttonText?: string
-    successTitle?: string
-    successMessage?: string
-    privacyNote?: string
   }
   groupLaunchBanner?: {
     enabled?: boolean
@@ -324,23 +319,6 @@ export interface ContactPage {
   titleHighlight?: string
   subtitle?: string
   sideImage?: SanityImage
-  formLabels?: {
-    nameLabel?: string
-    namePlaceholder?: string
-    emailLabel?: string
-    emailPlaceholder?: string
-    phoneLabel?: string
-    phonePlaceholder?: string
-    messageLabel?: string
-    messagePlaceholder?: string
-    submitButton?: string
-    privacyNote?: string
-  }
-  successState?: {
-    title?: string
-    message?: string
-    farewell?: string
-  }
   whatsappSection?: {
     title?: string
     description?: string
@@ -361,7 +339,7 @@ export interface SimplePageSingleton {
 export interface ResourcesPage extends SimplePageSingleton {
   valuePropositions?: Array<{ icon: string; text: string }>
   previewSection?: { sectionLabel?: string; title?: string; titleHighlight?: string }
-  emailGate?: { title?: string; titleHighlight?: string; description?: string }
+  emailGate?: { title?: string; titleHighlight?: string }
   inlineTestimonial?: { quote?: string; author?: string }
   blogCrossLink?: { text?: string; linkLabel?: string; linkHref?: string }
 }

@@ -1,9 +1,10 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro'
-import ContactSection from '@/components/islands/ContactSection'
+import ContactSection from '@/sections/ContactSection.astro'
 import { sanityFetch } from '@/lib/sanity'
 import { contactPageQuery, siteSettingsQuery } from '@/lib/queries'
 import type { ContactPage, SiteSettings } from '@/lib/sanityTypes'
+import { getWhatsappUrl } from '@/lib/whatsapp'
 import { resolveIconSvg } from '@/lib/icons'
 import { hotspotToObjectPosition, portraitImage, portraitSrcSet } from '@/lib/sanityImage'
 
@@ -12,9 +13,7 @@ const [page, settings] = await Promise.all([
   sanityFetch<SiteSettings>(siteSettingsQuery),
 ])
 
-const whatsappUrl = settings?.contactInfo?.whatsappNumber
-  ? `https://wa.me/${settings.contactInfo.whatsappNumber}?text=${encodeURIComponent(settings.contactInfo.whatsappDefaultMessage ?? 'Hola! Me gustaria agendar una cita.')}`
-  : 'https://wa.me/34600000000'
+const whatsappUrl = getWhatsappUrl(settings)
 
 const whatsappPhone = settings?.contactInfo?.phone
 
@@ -44,16 +43,14 @@ const iconHoverBg = ['group-hover:bg-[#98465d]/20', 'group-hover:bg-[#9591eb]/20
 
   <div class="section-flow" style="--section-bg: #f0eef5; --next-bg: #f4eced">
     <ContactSection
-      client:visible
       sectionLabel={page?.sectionLabel}
       title={page?.title}
       titleHighlight={page?.titleHighlight}
       subtitle={page?.subtitle}
-      formLabels={page?.formLabels}
-      successState={page?.successState}
       whatsappSection={page?.whatsappSection}
       whatsappUrl={whatsappUrl}
       whatsappPhone={whatsappPhone}
+      schedule={settings?.contactInfo?.schedule}
       sideImageUrl={page?.sideImage ? portraitImage(page.sideImage) : undefined}
       sideImageSrcSet={page?.sideImage ? portraitSrcSet(page.sideImage) : undefined}
       sideImagePosition={hotspotToObjectPosition(page?.sideImage)}

@@ -28,7 +28,7 @@ interface Props {
     schedule?: string
   }
   socialLinks?: Array<{ platform: string; url: string }>
-  whatsappUrl?: string
+  whatsappUrl: string
   navLinks?: NavLink[]
 }
 
@@ -52,7 +52,7 @@ const {
   footerContent,
   contactInfo,
   socialLinks,
-  whatsappUrl = 'https://wa.me/34600000000?text=Hola!%20Me%20gustaria%20agendar%20una%20cita.',
+  whatsappUrl,
   navLinks,
 } = Astro.props
 
@@ -112,7 +112,7 @@ const socialColors: Record<string, string> = {
               {description}
             </p>
             <div class="flex flex-col justify-center gap-3 sm:flex-row md:justify-start">
-              <a href="/contacto?method=form" class="hover-shimmer inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium bg-[#98465d] hover:bg-[#98465d]/90 text-white px-6 py-2.5 transition-all hover:scale-105 hover:shadow-lg hover:shadow-[#98465d]/30">
+              <a href="/contacto" class="hover-shimmer inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium bg-[#98465d] hover:bg-[#98465d]/90 text-white px-6 py-2.5 transition-all hover:scale-105 hover:shadow-lg hover:shadow-[#98465d]/30">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                 Reserva cita
               </a>

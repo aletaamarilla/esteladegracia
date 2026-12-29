@@ -4,19 +4,21 @@ import PageHero from '@/sections/PageHero.astro'
 import CTABanner from '@/sections/CTABanner.astro'
 import ServiceProcess from '@/components/islands/ServiceProcess'
 import GroupTherapyTimeline from '@/components/islands/GroupTherapyTimeline'
-import NewsletterForm from '@/components/islands/NewsletterForm'
+import WhatsappButton from '@/components/shared/WhatsappButton.astro'
 import PhotoShowcase from '@/components/islands/PhotoShowcase'
 import FAQSection from '@/components/islands/FAQSection'
 import TestimonialsSection from '@/components/islands/TestimonialsSection'
 import { sanityFetch } from '@/lib/sanity'
-import { serviceDetailQuery, allFaqItemsQuery } from '@/lib/queries'
-import type { ServiceDetail, FaqItem } from '@/lib/sanityTypes'
+import { serviceDetailQuery, allFaqItemsQuery, siteSettingsQuery } from '@/lib/queries'
+import type { ServiceDetail, FaqItem, SiteSettings } from '@/lib/sanityTypes'
+import { getWhatsappUrl } from '@/lib/whatsapp'
 import { fullBleedHero, hotspotToObjectPosition, optimizeTestimonialPosters, portraitImage, portraitSrcSet, profilePhoto, srcSet } from '@/lib/sanityImage'
 import { GROUP_PROGRAM } from '@/lib/groupProgram'
 
-const [service, faqItems] = await Promise.all([
+const [service, faqItems, settings] = await Promise.all([
   sanityFetch<ServiceDetail>(serviceDetailQuery, { slug: 'terapia-grupal' }),
   sanityFetch<FaqItem[]>(allFaqItemsQuery),
+  sanityFetch<SiteSettings>(siteSettingsQuery),
 ])
 
 const tagline = service?.tagline
@@ -263,11 +265,9 @@ const serviceDescription = service?.tagline ?? GROUP_PROGRAM.description
           <p class="text-[#5d5a5a]/70 mb-8">
             {syllabusCapture?.description}
           </p>
-          <NewsletterForm
-            client:visible
-            buttonText={syllabusCapture?.buttonText}
-            successMessage={syllabusCapture?.successMessage}
-            source="group-therapy-syllabus"
+          <WhatsappButton
+            href={getWhatsappUrl(settings, 'Hola! Me gustaría recibir el programa detallado del grupo terapéutico.')}
+            label={syllabusCapture?.buttonText ?? 'Recibir programa'}
           />
         </div>
       </div>
