@@ -38,9 +38,9 @@
 }
 
 @theme inline {
-  --font-sans: 'Plus Jakarta Sans', sans-serif;
-  --font-serif: 'Crimson Pro', serif;
-  --font-display: 'Playfair Display', serif;
+  --font-sans: 'Plus Jakarta Sans Variable', sans-serif;
+  --font-serif: 'Crimson Pro Variable', serif;
+  --font-display: 'Playfair Display Variable', serif;
 
   /* Brand Colors */
   --color-rose: var(--rose);
@@ -438,7 +438,7 @@
    ============================================ */
 
 .blog-body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Plus Jakarta Sans Variable', sans-serif;
   font-size: 1.125rem;
   line-height: 1.85;
   color: rgba(93, 90, 90, 0.85);
@@ -452,7 +452,7 @@
 /* --- Headings --- */
 
 .blog-body h2 {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Playfair Display Variable', serif;
   font-size: 1.75rem;
   font-weight: 700;
   color: #5d5a5a;
@@ -464,7 +464,7 @@
 }
 
 .blog-body h3 {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Playfair Display Variable', serif;
   font-size: 1.375rem;
   font-weight: 600;
   color: #98465d;
@@ -476,7 +476,7 @@
 }
 
 .blog-body h4 {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Playfair Display Variable', serif;
   font-size: 1.15rem;
   font-weight: 600;
   color: #5d5a5a;
@@ -626,7 +626,7 @@
 }
 
 .blog-body .blog-cta-heading {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Playfair Display Variable', serif;
   font-size: 1.375rem;
   font-weight: 600;
   color: #98465d;

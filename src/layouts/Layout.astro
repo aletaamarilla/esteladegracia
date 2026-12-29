@@ -1,4 +1,10 @@
 ---
+import '@fontsource-variable/crimson-pro/wght.css'
+import '@fontsource-variable/crimson-pro/wght-italic.css'
+import '@fontsource-variable/playfair-display/wght.css'
+import '@fontsource-variable/playfair-display/wght-italic.css'
+import '@fontsource-variable/plus-jakarta-sans/wght.css'
+import '@fontsource-variable/plus-jakarta-sans/wght-italic.css'
 import '@/styles/globals.css'
 import SEOHead from '@/components/shared/SEOHead.astro'
 import { sanityFetch } from '@/lib/sanity'
@@ -56,13 +62,7 @@ const cmsFaviconUrl = settings?.favicon ? urlFor(settings.favicon).width(64).hei
     )}
 
     <!-- Preconnect -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdn.sanity.io" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
-      rel="stylesheet"
-    />
 
     <!-- JSON-LD WebSite -->
     <script type="application/ld+json" set:html={JSON.stringify({
