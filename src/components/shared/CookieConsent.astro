@@ -1,0 +1,66 @@
+---
+const buttonClass =
+  'flex-1 sm:flex-none inline-flex items-center justify-center rounded-full bg-[#98465d] px-8 py-3 text-sm font-medium text-white transition-colors hover:bg-[#7d3a4d] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#98465d]/50 focus-visible:ring-offset-2'
+---
+
+<section
+  id="cookie-consent"
+  aria-labelledby="cookie-consent-title"
+  class="fixed inset-x-0 bottom-0 z-[45] p-3 sm:p-5"
+  hidden
+>
+  <div class="mx-auto max-w-3xl rounded-2xl border border-[#cfcdff]/60 bg-white p-5 shadow-[0_8px_40px_rgba(93,90,90,0.18)] sm:p-6">
+    <h2 id="cookie-consent-title" tabindex="-1" class="font-display text-xl text-[#5d5a5a] focus:outline-none">
+      ¿Nos dejas usar cookies?
+    </h2>
+    <p class="mt-2 text-sm leading-relaxed text-[#5d5a5a]">
+      Con tu permiso, usamos cookies de Google Analytics para saber qué páginas se visitan y mejorar la web. Si las
+      rechazas, todo funciona igual. Más información en la
+      <a href="/politica-de-cookies" class="font-medium text-[#98465d] underline underline-offset-2">política de cookies</a>.
+    </p>
+    <p id="cookie-consent-status" class="mt-2 text-sm font-medium text-[#5d5a5a]" hidden></p>
+    <div class="mt-4 flex gap-3 sm:justify-end">
+      <button type="button" data-cookie-choice="rejected" class={buttonClass}>Rechazar</button>
+      <button type="button" data-cookie-choice="accepted" class={buttonClass}>Aceptar</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { applyConsent, getConsent, setConsent, trackEvent, type ConsentChoice } from '@/lib/analytics'
+
+  const banner = document.getElementById('cookie-consent')!
+  const title = document.getElementById('cookie-consent-title')!
+  const status = document.getElementById('cookie-consent-status')!
+
+  const statusText: Record<ConsentChoice, string> = {
+    accepted: 'Ahora mismo las tienes aceptadas.',
+    rejected: 'Ahora mismo las tienes rechazadas.',
+  }
+
+  const initialConsent = getConsent()
+  applyConsent(initialConsent)
+  banner.hidden = initialConsent !== null
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as Element
+
+    const choiceButton = target.closest<HTMLElement>('[data-cookie-choice]')
+    if (choiceButton) {
+      setConsent(choiceButton.dataset.cookieChoice as ConsentChoice)
+      banner.hidden = true
+      return
+    }
+
+    if (target.closest('[data-cookie-settings]')) {
+      const consent = getConsent()
+      status.hidden = consent === null
+      status.textContent = consent ? statusText[consent] : ''
+      banner.hidden = false
+      title.focus()
+      return
+    }
+
+    if (target.closest('a[href*="wa.me/"]')) trackEvent('whatsapp_click')
+  })
+</script>

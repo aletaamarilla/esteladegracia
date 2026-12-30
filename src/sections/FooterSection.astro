@@ -170,9 +170,17 @@ const socialColors: Record<string, string> = {
 
     <div class="pt-8 border-t border-[#5d5a5a]/10 flex flex-col md:flex-row justify-between items-center gap-4 text-[#5d5a5a]/40 text-sm">
       <p>{copyright}</p>
-      <a href="/politica-de-privacidad" class="hover:text-[#98465d] transition-colors">
-        Política de Privacidad
-      </a>
+      <div class="flex flex-wrap justify-center gap-x-5 gap-y-2">
+        <a href="/politica-de-privacidad" class="hover:text-[#98465d] transition-colors">
+          Política de Privacidad
+        </a>
+        <a href="/politica-de-cookies" class="hover:text-[#98465d] transition-colors">
+          Política de Cookies
+        </a>
+        <button type="button" data-cookie-settings class="cursor-pointer hover:text-[#98465d] transition-colors">
+          Configurar cookies
+        </button>
+      </div>
       <p class="flex items-center gap-2">
         Hecho con
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#98465d" stroke="#98465d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>

@@ -6,6 +6,7 @@ import '@fontsource-variable/playfair-display/wght-italic.css'
 import '@fontsource-variable/plus-jakarta-sans/wght.css'
 import '@fontsource-variable/plus-jakarta-sans/wght-italic.css'
 import '@/styles/globals.css'
+import CookieConsent from '@/components/shared/CookieConsent.astro'
 import SEOHead from '@/components/shared/SEOHead.astro'
 import { sanityFetch } from '@/lib/sanity'
 import { siteSettingsQuery } from '@/lib/queries'
@@ -85,6 +86,7 @@ const cmsFaviconUrl = settings?.favicon ? urlFor(settings.favicon).width(64).hei
     })} />
   </head>
   <body class="font-sans antialiased overflow-x-hidden">
+    <CookieConsent />
     <slot />
   </body>
 </html>

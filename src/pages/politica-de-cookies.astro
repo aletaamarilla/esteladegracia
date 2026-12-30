@@ -1,0 +1,106 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro'
+import { GA_MEASUREMENT_ID } from '@/lib/analytics'
+import { sanityFetch } from '@/lib/sanity'
+import { siteSettingsQuery } from '@/lib/queries'
+import type { SiteSettings } from '@/lib/sanityTypes'
+
+const settings = await sanityFetch<SiteSettings>(siteSettingsQuery)
+const email = settings?.contactInfo?.email
+
+const analyticsCookies = [
+  { name: '_ga', purpose: 'Distinguir a unos visitantes de otros mediante un identificador aleatorio.' },
+  { name: `_ga_${GA_MEASUREMENT_ID.replace('G-', '')}`, purpose: 'Mantener el estado de la visita.' },
+]
+const technicalStorage = [
+  { name: 'cookie_consent', purpose: 'Recordar si has aceptado o rechazado las cookies.', duration: '1 año' },
+  {
+    name: 'stickyMobileCTA_dismissed',
+    purpose: 'Recordar que has cerrado la barra de contacto en el móvil.',
+    duration: 'Hasta que cierras la pestaña',
+  },
+]
+---
+
+<PageLayout
+  title="Política de Cookies"
+  description="Qué cookies usa la web de Estela de Gracia, para qué sirven y cómo aceptarlas, rechazarlas o cambiar de opinión."
+  showStickyMobileCTA={false}
+>
+  <article class="container mx-auto px-5 py-16 max-w-3xl">
+    <h1 class="font-serif text-3xl md:text-4xl font-bold text-[#5d5a5a] mb-4">Política de Cookies</h1>
+    <p class="text-sm text-[#5d5a5a]/60 mb-10">Última actualización: 30 de diciembre de 2026</p>
+
+    <div class="blog-body">
+      <h2>1. Qué son las cookies</h2>
+      <p>
+        Las cookies son pequeños archivos que una web guarda en tu dispositivo. Sirven, por ejemplo, para recordar tus
+        preferencias o para saber cómo se usa la página. En esta política también incluimos otras formas de
+        almacenamiento del navegador que cumplen una función parecida.
+      </p>
+
+      <h2>2. Cookies analíticas</h2>
+      <p>
+        <strong>Solo se activan si las aceptas.</strong> Usamos Google Analytics, un servicio de Google Ireland Limited,
+        para obtener estadísticas de uso: qué tipo de páginas se visitan, desde qué país o región y clase de dispositivo,
+        desde qué web se llega y si se pulsa el botón de WhatsApp.
+      </p>
+      <p>
+        No enviamos a Google qué artículo o servicio consultas ni lo que escribes por WhatsApp. Google conserva los datos
+        de cada visita durante 2 meses; después solo quedan estadísticas agregadas. Tampoco usamos estos datos para
+        mostrarte publicidad: las funciones publicitarias de Google Analytics están desactivadas.
+      </p>
+      <ul>
+        {analyticsCookies.map((cookie) => (
+          <li><strong>{cookie.name}</strong> (Google Analytics). {cookie.purpose} Duración: 2 años como máximo.</li>
+        ))}
+      </ul>
+      <p>
+        Tu permiso caduca al cabo de un año. Cuando vuelvas a la web después de ese plazo, borraremos estas cookies y te
+        preguntaremos de nuevo.
+      </p>
+
+      <h2>3. Almacenamiento técnico</h2>
+      <p>
+        Es necesario para que la web recuerde lo que has elegido y no requiere consentimiento. Se guarda solo en tu
+        navegador.
+      </p>
+      <ul>
+        {technicalStorage.map((item) => (
+          <li><strong>{item.name}</strong>. {item.purpose} Duración: {item.duration}.</li>
+        ))}
+      </ul>
+
+      <h2>4. Cómo cambiar de opinión</h2>
+      <p>
+        Puedes aceptar o rechazar las cookies analíticas cuando quieras, desde aquí o desde el enlace «Configurar
+        cookies» que hay al final de cada página. Si las rechazas después de haberlas aceptado, dejamos de medir tu
+        visita y borramos las cookies de Google Analytics.
+      </p>
+      <p>
+        <button
+          type="button"
+          data-cookie-settings
+          class="inline-flex items-center justify-center rounded-full bg-[#98465d] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#7d3a4d]"
+        >
+          Configurar cookies
+        </button>
+      </p>
+      <p>También puedes borrar o bloquear las cookies desde los ajustes de tu navegador.</p>
+
+      <h2>5. Transferencias internacionales</h2>
+      <p>
+        Google puede tratar datos fuera del Espacio Económico Europeo, por ejemplo en Estados Unidos. Google LLC está
+        adherida al Marco de Privacidad de Datos UE-EE. UU. Puedes consultar
+        <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener noreferrer">la política de privacidad de Google</a>.
+      </p>
+
+      <h2>6. Responsable y contacto</h2>
+      <p>
+        La responsable de esta web es Estela de Gracia. Tienes sus datos y tus derechos en la
+        <a href="/politica-de-privacidad">política de privacidad</a>.
+        {email && <>Si tienes dudas, escribe a <a href={`mailto:${email}`}>{email}</a>.</>}
+      </p>
+    </div>
+  </article>
+</PageLayout>
