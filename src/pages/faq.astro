@@ -6,6 +6,7 @@ import FAQSection from '@/components/islands/FAQSection'
 import { sanityFetch } from '@/lib/sanity'
 import { faqPageQuery, allFaqItemsQuery } from '@/lib/queries'
 import type { FaqPage, FaqItem } from '@/lib/sanityTypes'
+import { visibleFaqItems } from '@/lib/groupProgram'
 import { hotspotToObjectPosition, portraitImage, portraitSrcSet } from '@/lib/sanityImage'
 
 const [page, faqItems] = await Promise.all([
@@ -23,7 +24,7 @@ const cta = {
   backgroundImage: ctaRaw.backgroundImage,
 }
 
-const allItems = faqItems ?? []
+const allItems = visibleFaqItems(faqItems)
 
 ---
 

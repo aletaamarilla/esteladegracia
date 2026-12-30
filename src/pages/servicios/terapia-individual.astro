@@ -10,6 +10,7 @@ import TestimonialsSection from '@/components/islands/TestimonialsSection'
 import VideoModal from '@/components/islands/VideoModal'
 import { sanityFetch } from '@/lib/sanity'
 import { serviceDetailQuery, allFaqItemsQuery } from '@/lib/queries'
+import { visibleFaqItems } from '@/lib/groupProgram'
 import type { ServiceDetail, FaqItem } from '@/lib/sanityTypes'
 import { fullBleedHero, hotspotToObjectPosition, optimizeTestimonialPosters, portraitImage, portraitSrcSet, profilePhoto, srcSet } from '@/lib/sanityImage'
 
@@ -251,7 +252,7 @@ const cta = {
 
   {(faqItems ?? []).filter(i => i.category === 'individual').length > 0 && (
     <div class="section-flow" style="--section-bg: #f5eff2; --next-bg: #f5eff2">
-      <FAQSection client:visible faqItems={faqItems ?? []} category="individual" />
+      <FAQSection client:visible faqItems={visibleFaqItems(faqItems)} category="individual" />
     </div>
   )}
 

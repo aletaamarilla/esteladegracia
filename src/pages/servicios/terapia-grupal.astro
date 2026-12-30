@@ -13,7 +13,7 @@ import { serviceDetailQuery, allFaqItemsQuery, siteSettingsQuery } from '@/lib/q
 import type { ServiceDetail, FaqItem, SiteSettings } from '@/lib/sanityTypes'
 import { getWhatsappUrl } from '@/lib/whatsapp'
 import { fullBleedHero, hotspotToObjectPosition, optimizeTestimonialPosters, portraitImage, portraitSrcSet, profilePhoto, srcSet } from '@/lib/sanityImage'
-import { GROUP_PROGRAM } from '@/lib/groupProgram'
+import { GROUP_DETAILS_CONFIRMED, GROUP_PENDING_TEXT, GROUP_PROGRAM, visibleFaqItems } from '@/lib/groupProgram'
 
 const [service, faqItems, settings] = await Promise.all([
   sanityFetch<ServiceDetail>(serviceDetailQuery, { slug: 'terapia-grupal' }),
@@ -23,14 +23,15 @@ const [service, faqItems, settings] = await Promise.all([
 
 const tagline = service?.tagline
 const whoIsItFor = service?.whoIsItFor
-const differentiators = service?.differentiators ?? []
-const bonuses = service?.bonuses ?? []
+const differentiators = GROUP_DETAILS_CONFIRMED ? service?.differentiators ?? [] : []
+const bonuses = GROUP_DETAILS_CONFIRMED ? service?.bonuses ?? [] : []
 const programDetails = service?.programDetails
 const pricing = service?.pricing ?? []
-const monthlyBreakdown = service?.monthlyBreakdown ?? []
+const monthlyBreakdown = GROUP_DETAILS_CONFIRMED ? service?.monthlyBreakdown ?? [] : []
 const process = service?.process ?? []
 const testimonials = optimizeTestimonialPosters(service?.testimonials)
 const syllabusCapture = service?.syllabusCapture
+const groupFaqItems = visibleFaqItems(faqItems).filter((item) => item.category === 'grupal')
 
 const galleryImages = (service?.galleryImages ?? []).slice(0, 3).map((img, i) => ({
   url: profilePhoto(img),
@@ -39,14 +40,26 @@ const galleryImages = (service?.galleryImages ?? []).slice(0, 3).map((img, i) =>
   position: hotspotToObjectPosition(img),
 }))
 const ctaRaw = service?.ctaBanner ?? {}
-const cta = {
-  title: ctaRaw.title,
-  highlight: ctaRaw.highlight,
-  description: ctaRaw.description,
-  primaryCta: ctaRaw.primaryCta,
-  secondaryCta: ctaRaw.secondaryCta,
-  backgroundImage: ctaRaw.backgroundImage,
-}
+const cta = GROUP_DETAILS_CONFIRMED
+  ? {
+      title: ctaRaw.title,
+      highlight: ctaRaw.highlight,
+      description: ctaRaw.description,
+      primaryCta: ctaRaw.primaryCta,
+      secondaryCta: ctaRaw.secondaryCta,
+      backgroundImage: ctaRaw.backgroundImage,
+    }
+  : {
+      title: '¿Te interesa',
+      highlight: 'el grupo?',
+      description: 'Escríbeme por WhatsApp y hablamos.',
+      primaryCta: {
+        label: 'Escríbeme por WhatsApp',
+        href: getWhatsappUrl(settings, 'Hola! Me interesa la terapia grupal.'),
+      },
+      secondaryCta: undefined,
+      backgroundImage: ctaRaw.backgroundImage,
+    }
 
 const programDetailLabels: Record<string, string> = {
   duration: 'Duracion',
@@ -58,12 +71,16 @@ const programDetailLabels: Record<string, string> = {
 }
 
 const serviceTitle = service?.title ?? GROUP_PROGRAM.name
-const serviceHeroLabel = service?.heroLabel ?? GROUP_PROGRAM.eyebrow
-const serviceDescription = service?.tagline ?? GROUP_PROGRAM.description
+const serviceHeroLabel = GROUP_DETAILS_CONFIRMED
+  ? service?.heroLabel ?? GROUP_PROGRAM.eyebrow
+  : GROUP_PROGRAM.eyebrow
+const serviceDescription = GROUP_DETAILS_CONFIRMED
+  ? service?.tagline ?? GROUP_PROGRAM.description
+  : GROUP_PENDING_TEXT
 ---
 
 <PageLayout
-  title={`${serviceTitle} | Programa`}
+  title={GROUP_DETAILS_CONFIRMED ? `${serviceTitle} | Programa` : serviceTitle}
   description={`${serviceTitle}. ${serviceDescription}`}
 >
   <PageHero
@@ -81,16 +98,18 @@ const serviceDescription = service?.tagline ?? GROUP_PROGRAM.description
     backgroundImagePosition={hotspotToObjectPosition(service?.heroImage)}
   />
 
-  <div class="section-flow" style="--section-bg: #f0eef5; --next-bg: #f4eced">
-    <section class="py-16 lg:py-24">
-      <div class="container mx-auto px-5">
-        <div class="max-w-3xl mx-auto text-center">
-          <span class="inline-block text-[#9591eb] font-medium mb-4 tracking-wide uppercase text-sm">Para quien es</span>
-          <p class="text-lg text-[#5d5a5a]/80 leading-relaxed font-serif">{whoIsItFor}</p>
+  {GROUP_DETAILS_CONFIRMED && (
+    <div class="section-flow" style="--section-bg: #f0eef5; --next-bg: #f4eced">
+      <section class="py-16 lg:py-24">
+        <div class="container mx-auto px-5">
+          <div class="max-w-3xl mx-auto text-center">
+            <span class="inline-block text-[#9591eb] font-medium mb-4 tracking-wide uppercase text-sm">Para quien es</span>
+            <p class="text-lg text-[#5d5a5a]/80 leading-relaxed font-serif">{whoIsItFor}</p>
+          </div>
         </div>
-      </div>
-    </section>
-  </div>
+      </section>
+    </div>
+  )}
 
   {galleryImages.length > 0 && (
     <div class="section-flow" style="--section-bg: #f4eced; --next-bg: #f5eff1">
@@ -161,57 +180,61 @@ const serviceDescription = service?.tagline ?? GROUP_PROGRAM.description
     </div>
   )}
 
-  <div class="section-flow" style="--section-bg: #efedf6; --next-bg: #f4eced">
-    <section class="py-16 lg:py-24">
-      <div class="container mx-auto px-5">
-        <div class="text-center mb-12">
-          <h2 class="font-display text-3xl md:text-4xl text-[#5d5a5a] text-balance">
-            Detalles del{' '}
-            <span class="text-[#9591eb]">programa</span>
-          </h2>
+  {GROUP_DETAILS_CONFIRMED && (
+    <div class="section-flow" style="--section-bg: #efedf6; --next-bg: #f4eced">
+      <section class="py-16 lg:py-24">
+        <div class="container mx-auto px-5">
+          <div class="text-center mb-12">
+            <h2 class="font-display text-3xl md:text-4xl text-[#5d5a5a] text-balance">
+              Detalles del{' '}
+              <span class="text-[#9591eb]">programa</span>
+            </h2>
+          </div>
+          <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
+            {Object.entries(programDetails ?? {}).map(([key, value]) => (
+              <div class="group bg-white rounded-2xl p-6 text-center shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 cursor-default">
+                <p class="text-2xl font-bold text-[#9591eb] mb-1 group-hover:scale-110 transition-transform duration-300">{value}</p>
+                <p class="text-sm text-[#5d5a5a]/70 group-hover:text-[#5d5a5a] transition-colors">{programDetailLabels[key] ?? key}</p>
+              </div>
+            ))}
+          </div>
         </div>
-        <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
-          {Object.entries(programDetails).map(([key, value]) => (
-            <div class="group bg-white rounded-2xl p-6 text-center shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 cursor-default">
-              <p class="text-2xl font-bold text-[#9591eb] mb-1 group-hover:scale-110 transition-transform duration-300">{value}</p>
-              <p class="text-sm text-[#5d5a5a]/70 group-hover:text-[#5d5a5a] transition-colors">{programDetailLabels[key] ?? key}</p>
+      </section>
+    </div>
+  )}
+
+  {GROUP_DETAILS_CONFIRMED && (
+    <div class="section-flow" style="--section-bg: #f4eced; --next-bg: #f0eef5">
+      <section class="py-16 lg:py-24">
+        <div class="container mx-auto px-5">
+          <div class="max-w-2xl mx-auto grid sm:grid-cols-2 gap-6">
+            <div class="bg-gradient-to-br from-[#9591eb]/10 to-[#cfcdff]/20 rounded-3xl p-5 md:p-8 shadow-lg text-center relative">
+              <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#9591eb] text-white text-xs font-bold px-4 py-1 rounded-full">Mejor precio</span>
+              <h3 class="font-display text-xl text-[#5d5a5a] mb-2">Pago único</h3>
+              <p class="text-4xl font-bold text-[#9591eb] mb-1">&euro;{pricing[0]?.price}</p>
+              <p class="text-sm text-[#5d5a5a]/60 mb-4">{programDetails?.sessionsTotal} sesiones incluidas</p>
+              {service?.pricePerHour && (
+                <p class="text-xs text-[#5d5a5a]/50 mb-6">{service.pricePerHour}</p>
+              )}
+              <a href="/contacto" class="inline-flex items-center justify-center bg-[#9591eb] hover:bg-[#9591eb]/90 text-white rounded-full px-8 py-4 text-lg font-medium transition-all hover:scale-105 w-full">
+                Reservar plaza
+              </a>
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  </div>
 
-  <div class="section-flow" style="--section-bg: #f4eced; --next-bg: #f0eef5">
-    <section class="py-16 lg:py-24">
-      <div class="container mx-auto px-5">
-        <div class="max-w-2xl mx-auto grid sm:grid-cols-2 gap-6">
-          <div class="bg-gradient-to-br from-[#9591eb]/10 to-[#cfcdff]/20 rounded-3xl p-5 md:p-8 shadow-lg text-center relative">
-            <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#9591eb] text-white text-xs font-bold px-4 py-1 rounded-full">Mejor precio</span>
-            <h3 class="font-display text-xl text-[#5d5a5a] mb-2">Pago único</h3>
-            <p class="text-4xl font-bold text-[#9591eb] mb-1">&euro;{pricing[0]?.price}</p>
-            <p class="text-sm text-[#5d5a5a]/60 mb-4">{programDetails?.sessionsTotal} sesiones incluidas</p>
-            {service?.pricePerHour && (
-              <p class="text-xs text-[#5d5a5a]/50 mb-6">{service.pricePerHour}</p>
-            )}
-            <a href="/contacto" class="inline-flex items-center justify-center bg-[#9591eb] hover:bg-[#9591eb]/90 text-white rounded-full px-8 py-4 text-lg font-medium transition-all hover:scale-105 w-full">
-              Reservar plaza
-            </a>
-          </div>
-
-          <div class="bg-white rounded-3xl p-5 md:p-8 shadow-lg text-center">
-            <h3 class="font-display text-xl text-[#5d5a5a] mb-2">Pago mensual</h3>
-            <p class="text-4xl font-bold text-[#5d5a5a] mb-1">&euro;{pricing[1]?.price}<span class="text-lg font-normal text-[#5d5a5a]/60">/mes</span></p>
-            <p class="text-sm text-[#5d5a5a]/60 mb-4">x4 meses</p>
-            <div class="mb-6" />
-            <a href="/contacto" class="inline-flex items-center justify-center bg-[#5d5a5a]/10 hover:bg-[#5d5a5a]/20 text-[#5d5a5a] rounded-full px-8 py-4 text-lg font-medium transition-all hover:scale-105 w-full">
-              Reservar plaza
-            </a>
+            <div class="bg-white rounded-3xl p-5 md:p-8 shadow-lg text-center">
+              <h3 class="font-display text-xl text-[#5d5a5a] mb-2">Pago mensual</h3>
+              <p class="text-4xl font-bold text-[#5d5a5a] mb-1">&euro;{pricing[1]?.price}<span class="text-lg font-normal text-[#5d5a5a]/60">/mes</span></p>
+              <p class="text-sm text-[#5d5a5a]/60 mb-4">x4 meses</p>
+              <div class="mb-6" />
+              <a href="/contacto" class="inline-flex items-center justify-center bg-[#5d5a5a]/10 hover:bg-[#5d5a5a]/20 text-[#5d5a5a] rounded-full px-8 py-4 text-lg font-medium transition-all hover:scale-105 w-full">
+                Reservar plaza
+              </a>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-  </div>
+      </section>
+    </div>
+  )}
 
   {monthlyBreakdown.length > 0 && (
     <div class="section-flow" style="--section-bg: #f0eef5; --next-bg: #f5eff1">
@@ -232,47 +255,51 @@ const serviceDescription = service?.tagline ?? GROUP_PROGRAM.description
     </div>
   )}
 
-  <div class="section-flow" style="--section-bg: #f5eff1; --next-bg: #efedf6">
-    <section class="py-16 lg:py-24">
-      <div class="container mx-auto px-5">
-        <div class="text-center mb-12">
-          <h2 class="font-display text-3xl md:text-4xl text-[#5d5a5a] text-balance">
-            Como{' '}
-            <span class="text-[#98465d]">unirte</span>
-          </h2>
+  {GROUP_DETAILS_CONFIRMED && (
+    <div class="section-flow" style="--section-bg: #f5eff1; --next-bg: #efedf6">
+      <section class="py-16 lg:py-24">
+        <div class="container mx-auto px-5">
+          <div class="text-center mb-12">
+            <h2 class="font-display text-3xl md:text-4xl text-[#5d5a5a] text-balance">
+              Como{' '}
+              <span class="text-[#98465d]">unirte</span>
+            </h2>
+          </div>
+          <div class="max-w-5xl mx-auto">
+            <ServiceProcess client:visible steps={process} />
+          </div>
+          <div class="text-center mt-10">
+            <a href="/contacto" class="inline-flex items-center justify-center bg-[#9591eb] hover:bg-[#9591eb]/90 text-white rounded-full px-8 py-4 text-lg font-medium transition-all hover:scale-105 shadow-lg">
+              Quiero formar parte
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
         </div>
-        <div class="max-w-5xl mx-auto">
-          <ServiceProcess client:visible steps={process} />
-        </div>
-        <div class="text-center mt-10">
-          <a href="/contacto" class="inline-flex items-center justify-center bg-[#9591eb] hover:bg-[#9591eb]/90 text-white rounded-full px-8 py-4 text-lg font-medium transition-all hover:scale-105 shadow-lg">
-            Quiero formar parte
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-  </div>
+      </section>
+    </div>
+  )}
 
-  <div class="section-flow" style="--section-bg: #efedf6; --next-bg: #f4eced">
-    <section class="py-16 lg:py-24">
-      <div class="container mx-auto px-5">
-        <div class="max-w-xl mx-auto text-center">
-          <h2 class="font-display text-2xl md:text-3xl text-[#5d5a5a] mb-4">
-            {syllabusCapture?.title}{' '}
-            <span class="text-[#9591eb]">{syllabusCapture?.titleHighlight}</span>
-          </h2>
-          <p class="text-[#5d5a5a]/70 mb-8">
-            {syllabusCapture?.description}
-          </p>
-          <WhatsappButton
-            href={getWhatsappUrl(settings, 'Hola! Me gustaría recibir el programa detallado del grupo terapéutico.')}
-            label={syllabusCapture?.buttonText ?? 'Recibir programa'}
-          />
+  {GROUP_DETAILS_CONFIRMED && (
+    <div class="section-flow" style="--section-bg: #efedf6; --next-bg: #f4eced">
+      <section class="py-16 lg:py-24">
+        <div class="container mx-auto px-5">
+          <div class="max-w-xl mx-auto text-center">
+            <h2 class="font-display text-2xl md:text-3xl text-[#5d5a5a] mb-4">
+              {syllabusCapture?.title}{' '}
+              <span class="text-[#9591eb]">{syllabusCapture?.titleHighlight}</span>
+            </h2>
+            <p class="text-[#5d5a5a]/70 mb-8">
+              {syllabusCapture?.description}
+            </p>
+            <WhatsappButton
+              href={getWhatsappUrl(settings, 'Hola! Me gustaría recibir el programa detallado del grupo terapéutico.')}
+              label={syllabusCapture?.buttonText ?? 'Recibir programa'}
+            />
+          </div>
         </div>
-      </div>
-    </section>
-  </div>
+      </section>
+    </div>
+  )}
 
   {testimonials.length > 0 && (
     <div class="section-flow" style="--section-bg: #f4eced; --next-bg: #f5eff2">
@@ -281,15 +308,15 @@ const serviceDescription = service?.tagline ?? GROUP_PROGRAM.description
         testimonials={testimonials}
         showHeader={true}
         showTrustBar={false}
-        sectionTitle="Experiencias del"
-        sectionHighlight="programa"
+        sectionTitle="Experiencias"
+        sectionHighlight={GROUP_DETAILS_CONFIRMED ? 'del programa' : 'en grupo'}
       />
     </div>
   )}
 
-  {(faqItems ?? []).filter(i => i.category === 'grupal').length > 0 && (
+  {groupFaqItems.length > 0 && (
     <div class="section-flow" style="--section-bg: #f5eff2; --next-bg: #f5eff2">
-      <FAQSection client:visible faqItems={faqItems ?? []} category="grupal" />
+      <FAQSection client:visible faqItems={groupFaqItems} category="grupal" />
     </div>
   )}
 

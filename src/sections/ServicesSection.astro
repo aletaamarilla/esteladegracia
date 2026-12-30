@@ -2,7 +2,7 @@
 import type { ServicePreview } from '@/lib/sanityTypes'
 import { sanityFetch } from '@/lib/sanity'
 import { allServicesQuery } from '@/lib/queries'
-import { GROUP_PROGRAM } from '@/lib/groupProgram'
+import { GROUP_DETAILS_CONFIRMED, GROUP_PENDING_TEXT, GROUP_PROGRAM } from '@/lib/groupProgram'
 import ServiceIcon from '@/components/shared/ServiceIcon.astro'
 
 interface Props {
@@ -66,18 +66,20 @@ const serviceIcons: Record<string, string> = {
       {(services && services.length > 0 ? services : []).map((service) => {
         const c = colorMap[service.color] ?? colorMap.rose
         const icon = serviceIcons[service.color] ?? serviceIcons.rose
-        const features = service.previewCard?.features ?? []
-        const badge = service.previewCard?.badge
         const isIndividualTherapy = service.slug?.current === 'terapia-individual' || service.color === 'rose'
         const isGroupProgram = service.slug?.current === 'terapia-grupal' || service.color === 'purple'
+        const showDetails = !isGroupProgram || GROUP_DETAILS_CONFIRMED
+        const features = showDetails ? service.previewCard?.features ?? [] : []
+        const badge = showDetails ? service.previewCard?.badge : undefined
+        const pricing = showDetails ? service.pricing ?? [] : []
         const displayTitle = isGroupProgram ? GROUP_PROGRAM.eyebrow : service.title
         const displayTagline = isGroupProgram
-          ? `${GROUP_PROGRAM.name}. ${GROUP_PROGRAM.description}`
+          ? (showDetails ? `${GROUP_PROGRAM.name}. ${GROUP_PROGRAM.description}` : GROUP_PENDING_TEXT)
           : service.tagline
 
         return (
           <div class="min-w-0">
-            <div class="group relative bg-white border-0 shadow-lg rounded-3xl overflow-hidden hover:shadow-xl transition-all duration-500 hover:-translate-y-2 flex flex-col h-full">
+            <div class={`group relative bg-white border-0 shadow-lg rounded-3xl overflow-hidden hover:shadow-xl transition-all duration-500 hover:-translate-y-2 flex flex-col ${showDetails ? 'h-full' : ''}`}>
               <div class={`absolute top-0 left-0 right-0 h-2 bg-gradient-to-r ${c.gradient}`}></div>
 
               <div class="pt-8 pb-3 px-5 md:pt-10 md:pb-4 md:px-8">
@@ -115,9 +117,9 @@ const serviceIcons: Record<string, string> = {
                   </div>
                 )}
 
-                {service.pricing && service.pricing.length > 0 && (
+                {pricing.length > 0 && (
                   <div class="space-y-2.5 p-4 md:space-y-3 md:p-6 bg-[#f6f3f5] rounded-2xl mb-5 md:mb-6">
-                    {service.pricing.map((p, pi) => (
+                    {pricing.map((p, pi) => (
                       <div class={`flex items-start justify-between gap-3 ${pi > 0 && p.savings ? 'pt-2.5 border-t border-[#cfcdff]' : ''}`}>
                         <span class={`min-w-0 flex-1 text-sm leading-snug md:text-base ${p.savings ? 'text-[#5d5a5a] font-medium' : 'text-[#5d5a5a]/70'}`}>
                           {p.name}
@@ -139,7 +141,7 @@ const serviceIcons: Record<string, string> = {
                   href={`/servicios/${service.slug.current}`}
                   class={`hover-shimmer mt-auto w-full inline-flex items-center justify-center ${c.btnBg} text-white rounded-full py-4 text-sm font-medium transition-all hover:shadow-lg md:py-6 md:text-lg ${c.btnShadow}`}
                 >
-                  Ver detalles
+                  {showDetails ? 'Ver detalles' : 'Más información'}
                 </a>
               </div>
             </div>

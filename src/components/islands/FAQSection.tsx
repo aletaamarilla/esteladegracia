@@ -120,6 +120,7 @@ export default function FAQSection({ faqItems = [], showAll = false, category }:
     grupal: limit(normalizedItems.filter(i => i.category === "grupal")),
     ansiedad: limit(normalizedItems.filter(i => i.category === "ansiedad")),
   }
+  const visibleTabs = tabs.filter(tab => grouped[tab.key].length > 0)
   const activeTabConfig = tabs.find(tab => tab.key === activeTab) ?? tabs[0]
   const activeItems = grouped[activeTab]
 
@@ -164,7 +165,7 @@ export default function FAQSection({ faqItems = [], showAll = false, category }:
 
         <div className="max-w-3xl mx-auto">
           <div className="flex rounded-2xl bg-white/80 p-1.5 mb-8 shadow-sm border border-[#cfcdff]/30">
-            {tabs.map((tab) => (
+            {visibleTabs.map((tab) => (
               <button
                 key={tab.key}
                 onClick={() => setActiveTab(tab.key)}

@@ -21,7 +21,7 @@ import { sanityFetch } from '@/lib/sanity'
 import { homePageQuery, siteSettingsQuery } from '@/lib/queries'
 import type { HomePage, SiteSettings } from '@/lib/sanityTypes'
 import { fullBleedHero, heroImage, hotspotToObjectPosition, optimizeTestimonialPosters, portraitImage, portraitSrcSet, profilePhoto, srcSet, urlFor, videoPosterImage, videoPosterSrcSet } from '@/lib/sanityImage'
-import { GROUP_PROGRAM, normalizeGroupProgramNavLinks } from '@/lib/groupProgram'
+import { GROUP_DETAILS_CONFIRMED, normalizeGroupProgramNavLinks, visibleFaqItems } from '@/lib/groupProgram'
 
 const [page, settings] = await Promise.all([
   sanityFetch<HomePage>(homePageQuery),
@@ -143,7 +143,7 @@ const optimizedTestimonials = optimizeTestimonialPosters(page?.testimonials)
       videoPosterSrcSet={page?.hero?.videoPoster ? videoPosterSrcSet(page.hero.videoPoster) : undefined}
     />
 
-    {groupBanner?.enabled && (
+    {GROUP_DETAILS_CONFIRMED && groupBanner?.enabled && (
       <GroupLaunchBanner
         client:visible
         badge={groupBanner.badge}
@@ -252,7 +252,7 @@ const optimizedTestimonials = optimizeTestimonialPosters(page?.testimonials)
     </div>
 
     <div class="section-flow" style="--section-bg: #f5eff1; --next-bg: #f5eff2">
-      <FAQSection client:visible faqItems={page?.faqItems} />
+      <FAQSection client:visible faqItems={visibleFaqItems(page?.faqItems)} />
       <div class="text-center pb-16 -mt-8">
         <a
           href="/faq"
